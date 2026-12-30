@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ScriptRunner.Addin/ScriptRunner.Addin.csproj" />
+    <Project Path="src/ScriptRunner.Core/ScriptRunner.Core.csproj" />
+    <Project Path="src/ScriptRunner.Python/ScriptRunner.Python.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/addin/">
+    <Project Path="tests/addin/ScriptRunner.Core.Tests/ScriptRunner.Core.Tests.csproj" />
+    <Project Path="tests/addin/ScriptRunner.Python.Tests/ScriptRunner.Python.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/ScriptRunner.DevHost/ScriptRunner.DevHost.csproj" />
+  </Folder>
+</Solution>

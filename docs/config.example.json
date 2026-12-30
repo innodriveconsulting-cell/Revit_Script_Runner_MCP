@@ -1,0 +1,44 @@
+{
+  // Copy to %LOCALAPPDATA%\RevitScriptRunner\config.json and edit. Comments and trailing commas
+  // are allowed. Read for every run: changes apply without restarting Revit.
+  // A missing file means the defaults shown here (except the example values marked "example").
+
+  // Allow scripts sent as text ("code"). Set false for client or production models, so only
+  // reviewed scripts from allowedScriptFolders can run.
+  "allowInlineCode": true,
+
+  // Folders from which scripts may run by "path" (full paths). Empty = no path scripts.
+  "allowedScriptFolders": [
+    "C:\\Scripts\\ReviewedRevitScripts"   // example
+  ],
+
+  // Documents (title patterns, * and ?) that may be dry-run but never committed.
+  "blockedDocumentTitlePatterns": [
+    "Reference Model*",                    // example
+    "*Client Issue*"                       // example
+  ],
+
+  // Largest timeout_s an agent may ask for, in seconds.
+  "maxRunSeconds": 300,
+
+  // How long a request waits for Revit to become idle before it is refused as busy.
+  "queueWaitSeconds": 60,
+
+  // When true, a commit needs a successful dry_run of the same script, inputs and document in
+  // the last 30 minutes.
+  "requireDryRunBeforeCommit": false,
+
+  // A commit that adds + modifies + deletes more elements than this is rolled back.
+  "maxChangedElements": 5000,
+
+  // Elements listed with details per change kind (added / modified / deleted) in a result.
+  // Totals are always complete; get_run with full=true returns every id.
+  "maxListedChanges": 50,
+
+  // A script whose managed memory grows by more than this (MB) is stopped.
+  "maxMemoryGrowthMb": 2048,
+
+  // Known-safe answers for Revit dialogs by DialogId: 1 OK, 2 Cancel, 6 Yes, 7 No, 8 Close.
+  // Unlisted dialogs are answered Cancel/Close, and in commit mode the run is not kept.
+  "dialogAutoAnswers": {}
+}

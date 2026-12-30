@@ -1,0 +1,31 @@
+{
+  // "Model work" preset (field test F7): for agents working on real project models.
+  // Copy to %LOCALAPPDATA%\RevitScriptRunner\config.json and adjust the example paths and titles.
+  // Read for every run; only the MCP server's run_script description needs a restart of the
+  // MCP server to mention the dry-run rule.
+
+  // Scripts as text stay allowed, so an agent can write and fix scripts; every commit must first
+  // pass a dry run of the same script, inputs and document (commit_dry_run does exactly that).
+  "allowInlineCode": true,
+  "requireDryRunBeforeCommit": true,
+
+  // Reviewed scripts the agent may run by path.
+  "allowedScriptFolders": [
+    "C:\\Scripts\\ReviewedRevitScripts"   // example
+  ],
+
+  // Models that must never be changed (dry runs still allowed).
+  "blockedDocumentTitlePatterns": [
+    "*Central*",                           // example
+    "Reference Model*"                     // example
+  ],
+
+  // Smaller limit than the default 5000: a bigger change than this is probably a mistake.
+  "maxChangedElements": 1500,
+  "maxRunSeconds": 300,
+  "maxListedChanges": 50,
+  "maxMemoryGrowthMb": 2048,
+  "queueWaitSeconds": 60,
+
+  "dialogAutoAnswers": {}
+}

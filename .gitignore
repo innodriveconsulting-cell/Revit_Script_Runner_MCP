@@ -1,0 +1,41 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.nupkg
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# Runtime artefacts at the repo root (never commit tokens or run logs). Anchored with "/" so the
+# source folders src/*/Runs/ are not ignored: git on Windows ignores case.
+/sessions/
+/runs/
+*.token
+
+# Revit models must never be committed
+*.rvt
+*.rfa
+*.rte
+*.0*.rvt
+
+# OS / editors
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+
+# Release packages
+/artifacts/
+
+# Local test results (model data; not committed)
+gate*-results/

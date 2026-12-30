@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Revit add-in entry point. Thin layer over ScriptRunner.Core: everything here touches the
+    Revit API and runs on Revit's main thread.
+    Revit version is a property so 2025/2026 (net8.0-windows) can be added later:
+      dotnet build -c Release -p:RevitVersion=2027
+  -->
+  <PropertyGroup>
+    <RevitVersion Condition="'$(RevitVersion)' == ''">2027</RevitVersion>
+    <RootNamespace>ScriptRunner.Addin</RootNamespace>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <!-- Revit runs only on Windows x64: copy only win-x64 native files, keep the plain output path. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(RevitVersion)' == '2027'">
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RevitApiPackageVersion>2027.4.0</RevitApiPackageVersion>
+    <DefineConstants>$(DefineConstants);REVIT2027;REVIT2027_OR_GREATER</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compile against the Revit API only; Revit supplies the real DLLs at runtime. -->
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitApiPackageVersion)" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="$(RevitApiPackageVersion)" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ScriptRunner.Core\ScriptRunner.Core.csproj" />
+    <ProjectReference Include="..\ScriptRunner.Python\ScriptRunner.Python.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="ScriptRunner.addin" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

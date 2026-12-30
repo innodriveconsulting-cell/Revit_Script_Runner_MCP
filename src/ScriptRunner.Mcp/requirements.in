@@ -1,0 +1,2 @@
+# Runtime dependencies. Compile with: pip-compile --generate-hashes -o requirements.txt requirements.in
+mcp==2.3.0

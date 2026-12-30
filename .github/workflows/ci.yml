@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Build
+        run: dotnet build ScriptRunner.slnx -c Release
+      - name: Check C# formatting
+        run: dotnet format ScriptRunner.slnx --verify-no-changes
+      - name: Test add-in logic and script engine
+        run: dotnet test ScriptRunner.slnx -c Release --no-build
+
+      - name: Install the MCP server
+        working-directory: src/ScriptRunner.Mcp
+        run: |
+          python -m pip install --require-hashes -r requirements-dev.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -m pip install --no-deps -e .
+      - name: Lint and type-check the MCP server
+        working-directory: src/ScriptRunner.Mcp
+        run: |
+          python -m ruff check src ../../tests/mcp
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -m ruff format --check src ../../tests/mcp
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -m mypy
+      - name: Test the MCP server
+        working-directory: src/ScriptRunner.Mcp
+        run: python -m pytest

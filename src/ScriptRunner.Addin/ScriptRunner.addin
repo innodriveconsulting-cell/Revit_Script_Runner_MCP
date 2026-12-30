@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Revit Script Runner</Name>
+    <Assembly>ScriptRunner\ScriptRunner.Addin.dll</Assembly>
+    <FullClassName>ScriptRunner.Addin.App</FullClassName>
+    <ClientId>EABE4D9D-D180-436F-B4BC-E5B254F95951</ClientId>
+    <VendorId>RevitScriptRunner</VendorId>
+    <VendorDescription>Revit Script Runner: local script execution for AI agents. No network access.</VendorDescription>
+  </AddIn>
+</RevitAddIns>

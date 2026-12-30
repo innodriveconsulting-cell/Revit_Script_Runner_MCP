@@ -1,0 +1,17 @@
+<Project>
+  <!-- Shared build settings for every C# project in this repository. -->
+  <PropertyGroup>
+    <Version>0.0.1</Version>
+    <Authors>Revit Script Runner contributors</Authors>
+    <Product>Revit Script Runner</Product>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+</Project>
